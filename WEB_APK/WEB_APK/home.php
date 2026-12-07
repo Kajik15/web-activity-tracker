@@ -38,7 +38,7 @@
     <main>
         <div>
             <h1>Flowstate</h1>
-            <p>The best app for tracking your time</p>
+            <p>The best app for tracking your time, jwffzngenzuxfze</p>
         </div>
         <div class="activity_list">
 
