@@ -33,7 +33,7 @@
     <main class="d-flex justify-content-center w-75 mx-auto">
         <div class="text-center">
             <h1 class="samp font-weight-bold display-1">Flowstate</h1>
-            <p class="hr dark font-weight-bold">The best app for tracking your time!</p>
+            <p class="hr dark font-weight-bold">The best app for tracking your time?</p>
         </div>
         <div class="activity_list">
 
