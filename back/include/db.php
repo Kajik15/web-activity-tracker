@@ -10,6 +10,6 @@ try {
     $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
-    die("Chyba připojení k databázi: " . $e->getMessage());
+    die("Connecting to database failed: " . $e->getMessage());
 }
 ?>
