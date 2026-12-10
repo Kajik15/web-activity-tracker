@@ -11,19 +11,19 @@
         <div class="logo"></div>
         <ul class="list-unstyled btn-toolbar d-flex justify-content-center mb-0" style="column-gap: 80px;">
             <li>
-                <a href="https://vlkovto25.sps-prosek.cz/2ITa/activity_tracker_project/web-activity-tracker-main/web-activity-tracker-main/WEB_APK/WEB_APK/home.php" class="mx-3">
+                <a href="home.php" class="mx-3">
                     <div></div>
                     <p>Home</p>
                 </a>
             </li>
             <li>
-                <a href="https://vlkovto25.sps-prosek.cz/2ITa/activity_tracker_project/web-activity-tracker-main/web-activity-tracker-main/WEB_APK/WEB_APK/activity.php" class="mx-3">
+                <a href="activity.php" class="mx-3">
                     <div></div>
                     <p>Activity</p>
                 </a>
             </li>
             <li>
-                <a href="https://vlkovto25.sps-prosek.cz/2ITa/activity_tracker_project/web-activity-tracker-main/web-activity-tracker-main/WEB_APK/WEB_APK/history.php" class="mx-3">
+                <a href="history.php" class="mx-3">
                     <div></div>
                     <p>History</p>
                 </a>
