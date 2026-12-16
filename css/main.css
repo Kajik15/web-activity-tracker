@@ -67,7 +67,7 @@ body {
 }
 a:has(.logo) {
     display: block;
-    width: clamp(40px, 6vw, 60px);
+    width: clamp(88px, 13.2vw, 132px);
     height: clamp(40px, 6vw, 60px);
     align-self: center;
 }
@@ -78,7 +78,7 @@ a:has(.logo) {
     mask-repeat: no-repeat;
 }
 .header ul {
-    padding-left: 9%;
+    padding-left: 3%;
     list-style: none;
     display: flex;
     flex-grow: 1;

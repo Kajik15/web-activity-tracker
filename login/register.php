@@ -16,7 +16,7 @@
             </a>
             <p class="subtitle">Register</p>
             <p>Login to use Flowstate in its full potencial</p>
-            <form action="">
+            <form action="../back/login/register_back.php" method="post">
                 <label for="username">Username</label>
                 <input type="text" name="username" id="username">
                 <label for="email">Email</label>
