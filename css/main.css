@@ -5,8 +5,9 @@
     --color_border: #4d5055;
     --color_text_hover: #53cad8;
     --color_text: #217d88;
-    --color_button_normal: #007bff;
+    --color_button_normal: #53cad8;
     --color_button_danger: #da2727;
+    --color_back_input: #ececec;
     --color_error: #c42e2e;
     --color_info: #50b524;
     --animation-popin: popin;
@@ -152,6 +153,9 @@ p, a {
     font-size: clamp(0.8rem, 1vw + 0.5rem, 1.1rem);
     text-decoration: none;
 }
+a:hover {
+    color: var(--color_text_hover);
+}
 .subtitle {
     color: var(--color_text);
     font-size: clamp(1.1rem, 1vw + 1rem, 1.6rem);
@@ -195,4 +199,55 @@ footer  div:nth-last-of-type(3) {
     grid-area: copyright;
     text-align: center;
     margin-bottom: 5px;
+}
+label {
+    font-family: "Stack Sans Text", sans-serif;
+    font-weight: 500;
+    color: var(--color_text);
+    font-size: clamp(0.5rem, 1vw + 0.35rem, 1.15rem);
+}
+input, select, textarea {
+    width: 90%;
+    height: clamp(2.2rem, 2vw + 1.1rem, 2.7rem);
+    background-color: var(--color_back_input);
+    border-radius: 5px;
+    border: 2px solid;
+    border-color: var(--color_text);
+    font-family: "Stack Sans Text", sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.7rem, 0.9vw + 0.5rem, 0.9rem);
+    letter-spacing: 0.3px;
+    padding-inline: 6%;
+    margin-bottom: 15px;
+}
+input:focus, select:focus, textarea:focus, a:focus {
+    outline: 3px solid var(--color_button_normal);
+    border-color: var(--color_text);
+}
+.button {
+    width: max(10vw, 60%);
+    height: clamp(2.2rem, 2vw + 1.1rem, 2.7rem);
+    font-family: "Stack Sans Text", sans-serif;
+    font-weight: 600;
+    font-size: clamp(0.7rem, 0.9vw + 0.5rem, 1.1rem);
+    color: var(--color_text);
+    text-transform: uppercase;
+    border-radius: 5px;
+    background-color: var(--color_button_normal);
+
+}
+.button:hover, .button:focus {
+    background-color: oklch(from var(--color_button_normal) calc(l + 0.05) c h);
+}
+.div_button a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+.password {
+    font-size: clamp(1.2rem, 0.9vw + 1rem, 1.6rem);
+    font-weight: 500;
+    letter-spacing: 0.3px;
 }
