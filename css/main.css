@@ -1,0 +1,74 @@
+:root {
+    --color_back_light: #ececec;
+    --color_back_medium: #bfbfbf;
+    --color_back_dark: #555555;
+    --color_border: #4d5055;
+    --color_text: #53cad8;
+    --color_text_hover: #217d88;
+    --color_button_normal: #007bff;
+    --color_button_danger: #da2727;
+    --color_error: #c42e2e;
+    --color_info: #50b524;
+    --animation-popin: popin;
+}
+@view-transition {
+    navigation: auto;
+}
+@keyframes popin {
+    to {
+        scale: 1;
+        opacity: 1;
+    }
+}
+html {
+    scrollbar-color: var(--color_border) var(--color_back_dark);
+    scrollbar-width: thin;
+}
+html::-webkit-scrollbar {
+    width: 10px;
+}
+html::-webkit-scrollbar-track {
+    background: var(--color_back_dark);
+}
+html::-webkit-scrollbar-thumb {
+    background: var(--color_border);
+    border-radius: 5px;
+}
+html::-webkit-scrollbar-thumb:hover {
+    background: var(--color_text);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100dvh;
+    width: 100%;
+    background-color: var(--color_back_light);
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 90px 1fr 65px;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+}
+nav {
+    justify-content: center;
+    align-items: center;
+}
+a:has(.logo) {
+    display: block;
+    width: clamp(40px, 6vw, 60px);
+    height: clamp(40px, 6vw, 60px);
+    margin-right: 20px;
+    margin-left: 3vw;
+}
+.logo {
+    align-self: center;
+    width: clamp(40px, 6vw, 60px);
+    height: clamp(40px, 6vw, 60px);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
