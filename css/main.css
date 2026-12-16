@@ -73,7 +73,6 @@ a:has(.logo) {
 }
 .logo {
     align-self: center;
-    width: clamp(40px, 6vw, 60px);
     height: clamp(40px, 6vw, 60px);
     mask-size: contain;
     mask-repeat: no-repeat;
@@ -102,6 +101,7 @@ a:has(.logo) {
 .header ul .selected {
     border: 3px solid var(--color_text);
     border-radius: 45px;
+    background-color: color-mix(in oklch, oklch(from var(--color_button_normal) calc(l + 0.00) c h) 0%, var(--color_text_hover) 25%);
 }
 hr {
     width: 80%;
