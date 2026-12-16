@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flowstate</title>
     <link rel="stylesheet" href="css/main.css">
@@ -11,44 +10,59 @@
                 <img src="css/img/logo.png" alt="Logo" class="logo">
             </a>
             <ul>
-                <li>
+                <li class="selected">
                     <a href="home.php">
-                        <div></div>
+                        <div class="icon home_img"></div>
                         <p>Home</p>
                     </a>
                 </li>
                 <li>
                     <a href="activity.php">
-                        <div></div>
+                        <div class="icon activity_img"></div>
                         <p>Activity</p>
                     </a>
                 </li>
                 <li>
                     <a href="history.php">
-                        <div></div>
+                        <div class="icon history_img"></div>
                         <p>History</p>
                     </a>
                 </li>
                 <li>
                     <a href="login/login.php">
-                        <div></div>
+                        <div class="icon login_img"></div>
                         <p>Login</p>
                     </a>
                 </li>
                 <li>
                     <a href="">
-                        <div></div>
+                        <div class="icon settings_img"></div>
                         <p>Settings</p>
                     </a>
                 </li>
             </ul>
         </nav>
+        <hr>
     </header>
     <main class="main">
 
     </main>
     <footer class="footer">
-
+        <hr>
+        <div>
+            <img src="css/img/logo.png" alt="Logo" class="logo">
+        </div>
+        <div>
+            <p class="subtitle">Social Media:</p>
+            <a href="https://facebook.com">Facebook</a>
+            <a href="https://instagram.com">Instagram</a>
+            <a href="https://linkedin.com">LinkedIn</a>
+        </div>
+        <div>
+            <p class="subtitle">Contact:</p>
+            <p>flowtime@email.com</p>
+        </div>
+        <p><span>Copyright</span> © 2026 All rights reserved</p>
     </footer>
 </body>
 </html>
