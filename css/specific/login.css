@@ -43,6 +43,10 @@ a {
     border-radius: 45px;
     padding: 3px;
 }
+.arrow_back:focus {
+    outline: 3px solid var(--color_button_normal);
+    border-color: var(--color_text);
+}
 .arrow_back_img {
     width: 30px;
     height: 30px;

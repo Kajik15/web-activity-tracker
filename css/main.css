@@ -220,7 +220,7 @@ input, select, textarea {
     padding-inline: 6%;
     margin-bottom: 15px;
 }
-input:focus, select:focus, textarea:focus, a:focus {
+input:focus, select:focus, textarea:focus {
     outline: 3px solid var(--color_button_normal);
     border-color: var(--color_text);
 }
