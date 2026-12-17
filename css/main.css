@@ -54,7 +54,7 @@ body {
     background-attachment: fixed;
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 140px 1fr 65px;
+    grid-template-rows: 120px 1fr 65px;
     grid-template-areas:
         "header"
         "main"
@@ -99,6 +99,9 @@ a:has(.logo) {
 .header ul li a:has(.profile_pic) {
     padding: 5px 20px;
 }
+.header ul li a:has(.settings_img) {
+    padding: 5px 8px;
+}
 .header ul li:nth-child(4) {
     margin-left: auto;
 }
@@ -135,6 +138,9 @@ hr {
     mask-image: url('img/login.png');
 }.settings_img {
      mask-image: url('img/settings.png');
+     width: 40px;
+     height: 40px;
+     margin-right: 0;
  }
 h1 {
     font-family: "Stack Sans Text", sans-serif;

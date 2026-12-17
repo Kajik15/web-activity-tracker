@@ -65,7 +65,6 @@
                 <li>
                     <a href="">
                         <div class="icon settings_img"></div>
-                        <p>Settings</p>
                     </a>
                 </li>
             </ul>
