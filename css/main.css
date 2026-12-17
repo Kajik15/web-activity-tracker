@@ -5,6 +5,7 @@
     --color_border: #4d5055;
     --color_text_hover: #53cad8;
     --color_text: #217d88;
+    --color_button_border: #67b0b8;
     --color_button_normal: #53cad8;
     --color_button_danger: #da2727;
     --color_back_input: #ececec;
@@ -203,6 +204,9 @@ footer  div:nth-last-of-type(3) {
     text-align: center;
     margin-bottom: 10px;
 }
+.footer div a {
+    padding: 5px;
+} 
 label {
     font-family: "Stack Sans Text", sans-serif;
     font-weight: 500;

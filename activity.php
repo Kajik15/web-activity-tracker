@@ -15,8 +15,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name=description content="Activity tracker app to track your daily activities.">
     <link rel="stylesheet" href="css/main.css">
     <title>Flowstate</title>
     <script src="js/home/home.js" defer></script>
