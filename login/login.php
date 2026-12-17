@@ -16,6 +16,7 @@
             </a>
             <p class="subtitle">Login</p>
             <p>Login to use Flowstate in its full potencial</p>
+            <!-- Stop form from sending info to remote page (use script to send and receive info) -->
             <form action="../back/login/login_back.php" method="post">
                 <label for="email">Email</label>
                 <input type="text" name="email" id="email">

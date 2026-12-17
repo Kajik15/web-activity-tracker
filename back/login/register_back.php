@@ -1,6 +1,8 @@
 <?php
     include("../include/config.php");
 #-----------------------------------------------------------------------------------------------------------------------------------
+    // Send info to register backend, keep user at login.php
+
     if (sizeof($_POST) == 4 and isset($_POST["email"]) and isset($_POST["username"]) and isset($_POST["password_1"]) and isset($_POST["password_2"])) {
         if (filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
             $_SESSION["register"]["prefill"]["email"] = $_POST["email"];
@@ -60,5 +62,6 @@
         $_SESSION["toast"]["error"] = "Please fill in all required fields!";
     }
 #-----------------------------------------------------------------------------------------------------------------------------------
+// Echo info at login.php, script will receive info from this page
     header("location: ../../login/register.php");
 ?>
