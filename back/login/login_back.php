@@ -13,7 +13,7 @@ include("../include/config.php");
                 $hash = function_hash($_POST["password_1"], $_POST["email"]);
                 if ($data["0"]["password"] == $hash) {
                     $_SESSION["token"]["time"] = time();
-                    $_SESSION["token"]["user"] = $data["0"]["id"];
+                    $_SESSION["token"]["user"] = $data["0"]["user_id"];
                     $_SESSION["toast"]["info"] = "Succesfully logged in!";
                     header("location: ../../home.php");
                     exit;

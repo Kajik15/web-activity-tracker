@@ -24,11 +24,13 @@
                 if (strlen($_POST["password_1"]) >= 6) {
                     if ($_POST["password_1"] == $_POST["password_2"]) {
                         $hash = function_hash($_POST["password_1"], $_POST["email"]);
-                        $sql = "INSERT INTO apk_users (user_id, email, username, password, time_of_creation, profile_pic) VALUES (null, :e, :p, :u, null, null)";
+                        $defaultPath = '../../css/img/default_profile.png';
+                        $sql = "INSERT INTO apk_users (user_id, email, username, password, time_of_creation, profile_pic) VALUES (null, :e, :u, :p, null, :a)";
                         $con = $db->prepare($sql);
                         $con->bindValue(":e", $_POST["email"], PDO::PARAM_STR);
                         $con->bindValue(":p", $hash, PDO::PARAM_STR);
                         $con->bindValue(":u", $_POST["username"], PDO::PARAM_STR);
+                        $con->bindValue(":a", file_get_contents($defaultPath), PDO::PARAM_LOB);
                         $con->execute();
                         $_SESSION["token"]["time"] = time();
                         //Getting user id
@@ -37,7 +39,7 @@
                         $con->bindValue(":e", $_POST["email"], PDO::PARAM_STR);
                         $con->execute();
                         $data = $con->fetchAll(PDO::FETCH_ASSOC);
-                        $_SESSION["token"]["user"] = $data["0"]["id"];
+                        $_SESSION["token"]["user"] = $data["0"]["user_id"];
                         //
                         $_SESSION["toast"]["info"] = "Succesfully registered!";
                         header("location: ../../home.php");

@@ -7,4 +7,21 @@
         return $HASH;
     }
 #-----------------------------------------------------------------------------------------------------------------------------------
+function timeout() {
+    if (isset($_SESSION["token"]["time"])) {
+        $_SESSION["token"]["time"] = time();
+        return;
+    }
+    header("Location: /WEB-APK/login/login.php");
+}
+#-----------------------------------------------------------------------------------------------------------------------------------
+#-----------------------------------------------------------------------------------------------------------------------------------
+function user_data($db, string $field = "username") {
+    $sql = "SELECT * FROM apk_users where user_id=:id";
+    $con = $db->prepare($sql);
+    $con->bindValue(":id", $_SESSION["token"]["user"], PDO::PARAM_INT);
+    $con->execute();
+    $data = $con->fetchAll(PDO::FETCH_ASSOC);
+    return $data["0"][$field];
+}
 ?>

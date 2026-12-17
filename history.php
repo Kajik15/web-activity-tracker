@@ -1,3 +1,16 @@
+<?php
+    include("back/include/config.php");
+    timeout();
+
+    if (isset($_SESSION["token"]["time"])) {
+        $sql = "SELECT profile_pic FROM apk_users where user_id=:i";
+        $con = $db->prepare($sql);
+        $con->bindValue(":i", $_SESSION["token"]["user"], PDO::PARAM_INT);
+        $con->execute();
+        $data = $con->fetchAll(PDO::FETCH_ASSOC);
+        $profile_pic = 'data:image/png;base64,' . base64_encode($data["0"]['profile_pic']);
+    }
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,7 +19,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="css/main.css">
     <title>Flowstate</title>
-    <script src="js/home.js" defer></script>
+    <script src="js/home/home.js" defer></script>
 </head>
 <body>
 <header class="header">
@@ -33,12 +46,22 @@
                     <p>History</p>
                 </a>
             </li>
-            <li>
-                <a href="login/login.php">
-                    <div class="icon login_img"></div>
-                    <p>Login</p>
-                </a>
-            </li>
+            <?php if (!isset($_SESSION["token"]["time"])) { ?>
+                <li>
+                    <a href="login/login.php">
+                        <div class="icon login_img"></div>
+                        <p>Login</p>
+                    </a>
+                </li>
+            <?php } ?>
+            <?php if (isset($_SESSION["token"]["time"])) { ?>
+                <li>
+                    <a href="">
+                        <img src="<?= $profile_pic; ?>" alt="Profile Picture" class="profile_pic">
+                        <p><?= user_data($db, "username"); ?></p>
+                    </a>
+                </li>
+            <?php } ?>
             <li>
                 <a href="">
                     <div class="icon settings_img"></div>

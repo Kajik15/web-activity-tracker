@@ -95,6 +95,9 @@ a:has(.logo) {
     align-items: center;
     padding: 13px 25px;
 }
+.header ul li a:has(.profile_pic) {
+    padding: 5px 20px;
+}
 .header ul li:nth-child(4) {
     margin-left: auto;
 }
@@ -250,4 +253,14 @@ input:focus, select:focus, textarea:focus {
     font-size: clamp(1.2rem, 0.9vw + 1rem, 1.6rem);
     font-weight: 500;
     letter-spacing: 0.3px;
+}
+.profile_pic {
+    width: 40px;
+    height: 40px;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    margin-right: 7px;
+    border-radius: 50%;
+    background-color: var(--color_back_medium);
+    border: 1px solid var(--color_back_dark);
 }
