@@ -1,8 +1,8 @@
 <?php
     $host = '127.0.0.1';
-    $dbname = 'web_apk';
-    $username = 'root';
-    $password = '';
+    $dbname = 'babinkr25';
+    $username = 'babinkr25';
+    $password = 'tyNHBiUb';
 
     try {
         $db = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
