@@ -5,3 +5,5 @@
 /markdown.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+# Dont commit db
+/back/include/db.php

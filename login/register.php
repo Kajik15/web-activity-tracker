@@ -7,6 +7,15 @@
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/specific/login.css">
     <title>Flowstate</title>
+    <script src="../js/include/functions.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector(".form").addEventListener("submit", (event) => {
+                event.preventDefault();
+                getData(event.target);
+            });
+        });
+    </script>
 </head>
 <body>
     <main>
@@ -16,7 +25,7 @@
             </a>
             <p class="subtitle">Register</p>
             <p>Login to use Flowstate in its full potencial</p>
-            <form action="../back/login/register_back.php" method="post">
+            <form action="../back/login/register_back.php" method="post" class="form">
                 <label for="username">Username</label>
                 <input type="text" name="username" id="username">
                 <label for="email">Email</label>
