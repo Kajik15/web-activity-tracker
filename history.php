@@ -19,6 +19,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="css/main.css">
     <title>Flowstate</title>
+    <link rel="icon" type="image/png" href="css/img/firma_small_logo_final.png">
     <script src="js/home/home.js" defer></script>
 </head>
 <body>
