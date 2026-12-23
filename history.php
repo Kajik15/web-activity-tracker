@@ -19,6 +19,7 @@ if (isset($_SESSION["token"]["time"])) {
     <meta name=description content="Activity tracker app to track your daily activities.">
     <link rel="stylesheet" href="css/main.css">
     <title>Flowstate</title>
+    <link rel="icon" type="image/png" href="css/img/firma_small_logo_final.png">
     <script src="js/nav.js" defer></script>
     <script src="js/login_dropdown.js" defer></script>
     <script src="js/include/functions.js"></script>
