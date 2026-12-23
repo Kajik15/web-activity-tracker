@@ -9,6 +9,7 @@ main > div {
     width: min(500px,50%);
     background-color: var(--color_back_light);
     border-radius: 2.3vw;
+    border: 2px solid var(--color_text);
     padding: 0px 40px 40px 40px;
     display: flex;
     flex-direction: column;

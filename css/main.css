@@ -22,8 +22,18 @@
         opacity: 1;
     }
 }
+@keyframes dropdown_open {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 html {
-    scrollbar-color: var(--color_border) var(--color_back_dark);
+    scrollbar-color: var(--color_back_medium) var(--color_back_dark);
     scrollbar-width: thin;
 }
 html::-webkit-scrollbar {
@@ -59,6 +69,14 @@ body {
         "header"
         "main"
         "footer";
+}
+.flex_row {
+    display: flex;
+    flex-direction: row;
+}
+.flex_column {
+    display: flex;
+    flex-direction: column;
 }
 .header nav {
     display: flex;
@@ -136,12 +154,18 @@ hr {
 }
 .login_img {
     mask-image: url('img/login.png');
-}.settings_img {
+}
+.settings_img {
      mask-image: url('img/settings.png');
      width: 40px;
      height: 40px;
      margin-right: 0;
  }
+.edit_icon_img {
+    align-self: center;
+    justify-self: center;
+    mask-image: url('img/edit_icon.png');
+}
 h1 {
     font-family: "Stack Sans Text", sans-serif;
     font-weight: 600;
@@ -163,7 +187,7 @@ p, a {
     font-size: clamp(0.8rem, 1vw + 0.5rem, 1.1rem);
     text-decoration: none;
 }
-a:hover {
+a:hover:not(.button), .dropdown a:hover p {
     color: var(--color_text_hover);
 }
 .subtitle {
@@ -174,6 +198,9 @@ a:hover {
 .subtext {
     font-size: clamp(0.3rem, 1vw + 0.1rem, 0.7rem);
     font-weight: 300;
+}
+.text_center {
+    text-align: center;
 }
 footer {
     display: grid;
@@ -237,6 +264,31 @@ input:focus, select:focus, textarea:focus {
     outline: 3px solid var(--color_button_normal);
     border-color: var(--color_text);
 }
+input::file-selector-button {
+    border: 1px solid;
+    border-color: var(--color_text);
+    color: var(--color_text);
+    align-self: center;
+    padding: 8px 16px;
+    margin-top: 1%;
+    border-radius: 4px;
+    cursor: pointer;
+}
+input::file-selector-button:hover, input::file-selector-button:focus {
+    outline: 3px solid var(--color_button_normal);
+    border-color: var(--color_text);
+}
+input[type="file"]:invalid { color: var(--color_error); }
+input[type="file"]:valid { color: var(--color_text); }
+
+input[type="range"] {
+    accent-color: var(--color_text);
+    padding: 0;
+    outline: 0;
+}
+.form:not(.has_image) :is(.profile_pic_preview, .zoom_slider_hide) {
+    display: none;
+}
 .button {
     width: max(10vw, 60%);
     height: clamp(2.2rem, 2vw + 1.1rem, 2.7rem);
@@ -246,18 +298,21 @@ input:focus, select:focus, textarea:focus {
     color: var(--color_text);
     text-transform: uppercase;
     border-radius: 5px;
+    border: 2px solid;
+    border-color: var(--color_text);
     background-color: var(--color_button_normal);
 
 }
 .button:hover, .button:focus {
     background-color: oklch(from var(--color_button_normal) calc(l + 0.05) c h);
+    outline: 3px solid var(--color_button_normal);
+    border-color: var(--color_text);
+    cursor: pointer;
 }
-.div_button a {
+.center_inside {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
-    height: 100%;
 }
 .password {
     font-size: clamp(1.2rem, 0.9vw + 1rem, 1.6rem);
@@ -273,4 +328,92 @@ input:focus, select:focus, textarea:focus {
     border-radius: 50%;
     background-color: var(--color_back_medium);
     border: 1px solid var(--color_back_dark);
+}
+.dropdown_wrap {
+    position: relative;
+}
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 130%;
+    right: 0;
+    min-width: 250px;
+    padding: 15px 10px;
+    background-color: var(--color_back_light);
+    border: 2px solid var(--color_text);
+    border-radius: 1.6vw;
+    z-index: 10;
+    animation: dropdown_open 0.25s ease;
+}
+.dropdown a:hover .icon {
+    background-color: var(--color_text_hover);
+}
+.dropdown .subtitle {
+    text-align: center;
+}
+.dropdown div a:has(img) {
+    padding-right: 3px;
+}
+.dropdown div a img {
+    margin-right: 0;
+}
+.dropdown div a:has(p) {
+    padding-left: 3px;
+}
+.dropdown div a p {
+    font-weight: 600;
+}
+.dropdown a .bold_username {
+    font-weight: 600;
+}
+dialog.modal:not([open]) {
+    display: none;
+}
+.modal {
+    align-self: center;
+    justify-self: center;
+    height: auto;
+    width: 475px;
+    padding: 30px 40px;
+    z-index: 11;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32),0 2px 6px rgba(0, 0, 0, 0.20);
+    border-radius: 15px;
+    border: 2px solid;
+    background-color: var(--color_back_light);
+    border-color: var(--color_text);
+}
+.modal .subtitle {
+    padding-bottom: 25px;
+}
+.modal hr {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+.modal .flex_row {
+    gap: 25px;
+}
+.modal form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.modal form > div:not(.profile_pic_preview) {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    padding-inline: 3vw;
+}
+.modal form > div > .button {
+    flex: 0 auto auto;
+}
+.profile_pic_preview {
+    width:200px;
+    height: 200px;
+    border: 2px solid;
+    border-collapse: var(--color_back_dark);
+    border-radius: 50%;
+    align-self: center;
+    cursor: grab;
+    touch-action: none;
 }

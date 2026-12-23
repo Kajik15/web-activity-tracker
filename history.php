@@ -1,15 +1,14 @@
 <?php
-    include("back/include/config.php");
-    timeout();
+include("back/include/config.php");
 
-    if (isset($_SESSION["token"]["time"])) {
-        $sql = "SELECT profile_pic FROM apk_users where user_id=:i";
-        $con = $db->prepare($sql);
-        $con->bindValue(":i", $_SESSION["token"]["user"], PDO::PARAM_INT);
-        $con->execute();
-        $data = $con->fetchAll(PDO::FETCH_ASSOC);
-        $profile_pic = 'data:image/png;base64,' . base64_encode($data["0"]['profile_pic']);
-    }
+if (isset($_SESSION["token"]["time"])) {
+    $sql = "SELECT profile_pic FROM apk_users where user_id=:i";
+    $con = $db->prepare($sql);
+    $con->bindValue(":i", $_SESSION["token"]["user"], PDO::PARAM_INT);
+    $con->execute();
+    $data = $con->fetchAll(PDO::FETCH_ASSOC);
+    $profile_pic = 'data:image/png;base64,' . base64_encode($data["0"]['profile_pic']);
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -17,11 +16,83 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name=description content="Activity tracker app to track your daily activities.">
     <link rel="stylesheet" href="css/main.css">
     <title>Flowstate</title>
-    <script src="js/home/home.js" defer></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/login_dropdown.js" defer></script>
+    <script src="js/include/functions.js"></script>
+    <script src="js/dialog.js"></script>
+    <script src="js/select_profile_pic.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".link").forEach((link) => {
+                link.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    getLink(event.currentTarget);
+                });
+            });
+            document.querySelectorAll(".form").forEach((form) => {
+                form.addEventListener("submit", (event) => {
+                    event.preventDefault();
+                    getData(event.target);
+                });
+            });
+        });
+    </script>
 </head>
 <body>
+<dialog id="change_password" class="modal flex_column">
+    <p class="subtitle text_center">Change your password</p>
+    <p class="text_center">You will be able to change to your original password anytime.</p>
+    <hr>
+    <form action="back/login/change_password.php" method="POST" class="form">
+        <label for="old_password">Current Password</label>
+        <input type="password" name="old_password" id="old_password" class="password">
+        <label for="password_1">New Password</label>
+        <input type="password" name="password_1" id="password_1" class="password">
+        <label for="password_2">Confirm New Password</label>
+        <input type="password" name="password_2" id="password_2" class="password">
+        <hr>
+        <div class="flex_row">
+            <a href="#" class="button close_modal center_inside">Close</a>
+            <input type="submit" value="Apply" class="button">
+        </div>
+    </form>
+</dialog>
+<dialog id="change_username" class="modal flex_column">
+    <p class="subtitle text_center">Change your username</p>
+    <p class="text_center">You can change your username anytime you want.</p>
+    <hr>
+    <form action="back/login/change_username.php" method="POST" class="form">
+        <label for="new_username">New Username</label>
+        <input type="text" name="new_username" id="new_username">
+        <hr>
+        <div class="flex_row">
+            <a href="#" class="button close_modal center_inside">Close</a>
+            <input type="submit" value="Apply" class="button">
+        </div>
+    </form>
+</dialog>
+<dialog id="change_profile_pic" class="modal flex_column">
+    <p class="subtitle text_center">Change your profile picture</p>
+    <p class="text_center">You can change your profile picture anytime you want. Only supports .png files!</p>
+    <hr>
+    <form action="back/login/change_profile_pic.php" method="POST" enctype="multipart/form-data" class="form">
+        <label for="new_profile_pic">New Profile Picture</label>
+        <input type="file" accept="image/png" name="new_profile_pic" id="new_profile_pic" required>
+        <div class="profile_pic_preview"></div>
+        <label for="zoom_slider" class="zoom_slider_hide">Zoom</label>
+        <input type="range" name="zoom" min="1" max="7" step="0.01" value="0" class="zoom_slider_hide" id="zoom_slider">
+        <input type="hidden" name="x" value="50">
+        <input type="hidden" name="y" value="50">
+        <hr>
+        <div class="flex_row">
+            <a href="#" class="button close_modal center_inside">Close</a>
+            <input type="submit" value="Apply" class="button">
+        </div>
+    </form>
+</dialog>
 <header class="header">
     <nav>
         <a href="home.php">
@@ -55,11 +126,28 @@
                 </li>
             <?php } ?>
             <?php if (isset($_SESSION["token"]["time"])) { ?>
-                <li>
-                    <a href="">
-                        <img src="<?= $profile_pic; ?>" alt="Profile Picture" class="profile_pic">
-                        <p><?= user_data($db, "username"); ?></p>
+                <li class="dropdown_wrap">
+                    <a href="#" class="dropdown_toggle">
+                        <img src="<?= $profile_pic; ?>" alt="Profile picture" class="profile_pic avatar">
+                        <p class="bold_username"><?= user_data($db, "username"); ?></p>
                     </a>
+                    <div class="dropdown login_dropdown">
+                        <div class="flex_row">
+                            <a href="#change_profile_pic" class="modal_open">
+                                <img src="<?= $profile_pic; ?>" alt="Profile Picture" class="profile_pic avatar">
+                            </a>
+                            <a href="#change_username" class="modal_open">
+                                <div class="icon edit_icon_img"></div>
+                                <p><?= user_data($db, "username"); ?></p>
+                            </a>
+                        </div>
+                        <a href="#change_password" class="modal_open flex_row">
+                            <div class="icon edit_icon_img"></div>
+                            <p>Change Password</p>
+                        </a>
+                        <hr>
+                        <a href="back/login/logout.php" class="link">Log out</a>
+                    </div>
                 </li>
             <?php } ?>
             <li>
