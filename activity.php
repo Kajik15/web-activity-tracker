@@ -1,5 +1,6 @@
 <?php
 include("back/include/config.php");
+timeout();
 
 if (isset($_SESSION["token"]["time"])) {
     $sql = "SELECT profile_pic FROM apk_users where user_id=:i";
@@ -18,6 +19,7 @@ if (isset($_SESSION["token"]["time"])) {
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name=description content="Activity tracker app to track your daily activities.">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/specific/activity.css">
     <title>Flowstate</title>
     <link rel="icon" type="image/png" href="css/img/firma_small_logo_final.png">
     <script src="js/nav.js" defer></script>
@@ -33,12 +35,12 @@ if (isset($_SESSION["token"]["time"])) {
                     getLink(event.currentTarget);
                 });
             });
-            document.querySelectorAll(".form").forEach((form) => {
-                form.addEventListener("submit", (event) => {
-                    event.preventDefault();
-                    getData(event.target);
-                });
-            });
+            //document.querySelectorAll(".form").forEach((form) => {
+            //    form.addEventListener("submit", (event) => {
+            //        event.preventDefault();
+            //        getData(event.target);
+            //    });
+            //});
         });
     </script>
 </head>
@@ -87,6 +89,54 @@ if (isset($_SESSION["token"]["time"])) {
         <input type="range" name="zoom" min="1" max="7" step="0.01" value="0" class="zoom_slider_hide" id="zoom_slider">
         <input type="hidden" name="x" value="50">
         <input type="hidden" name="y" value="50">
+        <hr>
+        <div class="flex_row">
+            <a href="#" class="button close_modal center_inside">Close</a>
+            <input type="submit" value="Apply" class="button">
+        </div>
+    </form>
+</dialog>
+<dialog id="create_activity" class="modal flex_column">
+    <p class="subtitle text_center">Create new activity</p>
+    <p class="text_center">Create new activity to better track your day.</p>
+    <hr>
+    <form action="back/activity/create_activity.php" method="POST" class="form">
+        <label for="activity_name">Name</label>
+        <input type="text" name="activity_name" id="activity_name">
+        <div class="flex_row">
+            <div>
+                <label for="activity_category">Category</label>
+                <select name="activity_category" id="activity_category">
+                    <option value="Sport">Sport</option>
+                    <option value="Game">Game</option>
+                    <option value="Study">Study</option>
+                    <option value="Health">Health</option>
+                </select>
+            </div>
+            <div>
+                <label for="activity_type">Type</label>
+                <select name="activity_type" id="activity_type">
+                    <option value="Positive">Positive</option>
+                    <option value="Negative">Negative</option>
+                </select>
+            </div>
+        </div>
+        <div class="flex_row">
+            <div>
+                <label for="activity_time_hr">Max Time (Hours))</label>
+                <input type="number" min="0" name="activity_time_hr" id="activity_time_hr">
+            </div>
+            <div>
+                <label for="activity_time_min">Max Time (Minutes)</label>
+                <input type="number" min="0" max="59" name="activity_time_min" id="activity_time_min">
+            </div>
+        </div>
+        <label for="activity_period">Per Period</label>
+        <select name="activity_period" id="activity_period">
+            <option value="Day">Day</option>
+            <option value="Week">Week</option>
+            <option value="Month">Month</option>
+        </select>
         <hr>
         <div class="flex_row">
             <a href="#" class="button close_modal center_inside">Close</a>
@@ -161,7 +211,18 @@ if (isset($_SESSION["token"]["time"])) {
     <hr>
 </header>
 <main class="main">
+    <div>
+        <a href="#create_activity" class="button create_new_activity modal_open flex_row">
+            <div class="icon cross_img"></div>
+            <p>New Activity</p>
+        </a>
+    </div>
+    <div>
 
+    </div>
+    <div>
+
+    </div>
 </main>
 <footer class="footer">
     <hr>

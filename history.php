@@ -1,5 +1,6 @@
 <?php
 include("back/include/config.php");
+timeout();
 
 if (isset($_SESSION["token"]["time"])) {
     $sql = "SELECT profile_pic FROM apk_users where user_id=:i";
