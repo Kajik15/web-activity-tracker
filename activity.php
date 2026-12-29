@@ -1,5 +1,6 @@
 <?php
 include("back/include/config.php");
+include("back/activity/render_activities.php");
 timeout();
 
 if (isset($_SESSION["token"]["time"])) {
@@ -27,6 +28,7 @@ if (isset($_SESSION["token"]["time"])) {
     <script src="js/include/functions.js"></script>
     <script src="js/dialog.js"></script>
     <script src="js/select_profile_pic.js"></script>
+    <script src="js/activities.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll(".link").forEach((link) => {
@@ -43,6 +45,16 @@ if (isset($_SESSION["token"]["time"])) {
             //});
         });
     </script>
+    <!-- TEMPORARY STYLING FOR ACTIVITY CARDS -->
+    <style>
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        .card { padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
+        .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .track { flex: 1; height: 16px; background: #ddd; overflow: hidden; }
+        .fill { width: 0; height: 100%; }
+        .clock { min-width: 9ch; font-variant-numeric: tabular-nums; }
+        .clock.over { color: red; }
+    </style>
 </head>
 <body>
 <dialog id="change_password" class="modal flex_column">
@@ -218,7 +230,11 @@ if (isset($_SESSION["token"]["time"])) {
         </a>
     </div>
     <div>
-
+        <h2>My progress bars</h2>
+        <div id="bar-list">
+            <!-- !!!ADD USER ID INSTEAD OF TESTING NUMBER -->
+            <?php echo renderCards(getActivityTable($db, 3)); ?>
+        </div>
     </div>
     <div>
 
