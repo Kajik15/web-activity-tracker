@@ -1,5 +1,5 @@
 <?php
-include("../include/db.php");
+include("../include/config.php");
 
 // Return: all activities of one user
 function getActivityTable($db, $id) {
